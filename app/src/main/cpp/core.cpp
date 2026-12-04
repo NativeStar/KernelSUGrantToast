@@ -201,9 +201,9 @@ void pollingLogEvent(int suLogFd) {
     done:
     close(epfd);
     close(suLogFd);
-    jmethodID modifyModuleDescriptionMethod = localJniEnv->GetStaticMethodID(globalEntryClass, "onFatalException", "(Ljava/lang/String;)V");
+    jmethodID modifyModuleDescriptionMethod = localJniEnv->GetStaticMethodID(globalEntryClass, "onFatalException", "(Ljava/lang/String;Ljava/lang/Throwable;)V");
     jstring description = localJniEnv->NewStringUTF("Error on working,Exited");
-    localJniEnv->CallStaticVoidMethod(globalEntryClass, modifyModuleDescriptionMethod, description);
+    localJniEnv->CallStaticVoidMethod(globalEntryClass, modifyModuleDescriptionMethod, description, static_cast<jobject>(nullptr));
     localJniEnv->DeleteLocalRef(description);
     jvm->DetachCurrentThread();
     LOGE("pollingLogEvent exited");

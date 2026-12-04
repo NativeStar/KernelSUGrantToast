@@ -19,5 +19,7 @@ kill -9 $(pidof SuToaster) 2>/dev/null
 rm  -f /data/adb/toast_ipc
 mkfifo /data/adb/toast_ipc
 "$KSUD" module config set --temp override.description "[Booting...]Show a root granted toast like Magisk."
+#删除旧的异常日志
+rm -f /data/adb/ksu/log/grant_toast_crash.log
 exec 9>&-
 exec /system/bin/app_process -Djava.class.path=./daemon.dex / --nice-name=SuToaster com.suisho.kernelsugranttoast.Entry

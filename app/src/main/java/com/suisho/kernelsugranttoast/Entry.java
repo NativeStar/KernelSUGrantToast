@@ -13,6 +13,8 @@ import android.util.Log;
 import android.util.LruCache;
 import android.widget.Toast;
 
+import androidx.annotation.Nullable;
+
 import com.suisho.kernelsugranttoast.object.SettingArguments;
 
 import org.lsposed.hiddenapibypass.HiddenApiBypass;
@@ -21,8 +23,10 @@ import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.io.PrintWriter;
 import java.io.RandomAccessFile;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -145,7 +149,7 @@ public class Entry {
             Log.w(TAG, "Failed to get app info", e);
         } catch (Exception | Error e) {
             Log.e(TAG, "Error on showing toast!", e);
-            onFatalException("Error on showing toast!");
+            onFatalException("Error on showing toast!", e);
         }
     }
 
@@ -180,7 +184,7 @@ public class Entry {
             Log.w(TAG, "Failed to get app info", e);
         } catch (Exception | Error e) {
             Log.e(TAG, "Error on showing toast!", e);
-            onFatalException("Error on showing toast!");
+            onFatalException("Error on showing toast!", e);
         }
     }
 
@@ -188,9 +192,22 @@ public class Entry {
         modifyModuleDescription("❌" + errorMessage);
     }
 
-    private static void onFatalException(String msg) {
+    private static void onFatalException(String msg, @Nullable Throwable exception) {
         jniSetUid(0);
         modifyModuleDescription("❌" + msg);
+        //写入崩溃日志
+        if(exception != null) {
+            File crashLog = new File("/data/adb/ksu/log/grant_toast_crash.log");
+            try (PrintWriter writer = new PrintWriter(crashLog)) {
+                writer.println("========CRASHED========");
+                writer.println(msg);
+                writer.println("========STACKTRACE========");
+                exception.printStackTrace(writer);
+                writer.flush();
+            } catch (Exception e) {
+                Log.e(TAG, "Failed to write to crash log", e);
+            }
+        }
         System.exit(1);
     }
 
@@ -259,7 +276,7 @@ public class Entry {
             ipcInputStream = new FileInputStream(ipcPipe.getFD());
         } catch (IOException e) {
             Log.e(TAG, "Failed to open IPC pipe file", e);
-            onFatalException("Failed to open IPC pipe file");
+            onFatalException("Failed to open IPC pipe file", e);
         }
         new Thread(() -> {
             try {
@@ -353,7 +370,7 @@ public class Entry {
                 Log.w(TAG, "Stop ipc polling");
             } catch (IOException e) {
                 Log.e(TAG, "Failed to read IPC pipe file", e);
-                onFatalException("Failed to read IPC pipe file");
+                onFatalException("Failed to read IPC pipe file", e);
             }
         }, "Setting IPC thread").start();
     }
