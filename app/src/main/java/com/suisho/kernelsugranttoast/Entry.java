@@ -55,6 +55,7 @@ public class Entry {
     private static int toastShowTime = Toast.LENGTH_SHORT;
     private static short grantVibrationTime = 0;
     private static boolean enableAuditLog = true;
+    private static boolean booted = false;
 
     @SuppressLint("UnsafeDynamicallyLoadedCode")
     public static void main(String[] args) {
@@ -102,6 +103,7 @@ public class Entry {
             //刚启动时不知道为啥占用会达到130MB 调用以加速回落
             System.gc();
             Log.i(TAG, "Init success!");
+            booted = true;
             Looper.loop();
         } catch (Throwable e) {
             Log.e(TAG, "Daemon Crashed!", e);
@@ -154,6 +156,7 @@ public class Entry {
     }
 
     public static void jniOnNewSuEvent(int uid, int ppid) {
+        if(!booted) return;
         if(packageManager == null) packageManager = systemContext.getPackageManager();
         try {
             String[] appsList = packageManager.getPackagesForUid(uid);
