@@ -22,4 +22,5 @@ mkfifo /data/adb/toast_ipc
 #删除旧的异常日志
 rm -f /data/adb/ksu/log/grant_toast_crash.log
 exec 9>&-
+rm -f /data/adb/toast_boot.lock
 exec /system/bin/app_process -Djava.class.path=./daemon.dex / --nice-name=SuToaster com.suisho.kernelsugranttoast.Entry
