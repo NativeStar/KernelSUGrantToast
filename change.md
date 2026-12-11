@@ -3,7 +3,7 @@
 
 修复模块崩溃后可能无法再次启动
 
-在模块崩溃时写入"/data/adb/ksu/log/grant_toast_crash.log"日志文件以便反馈
+在模块崩溃时写入`/data/adb/ksu/log/grant_toast_crash.log`日志文件以便反馈
 
 Fix a crash caused by privilege escalation events being received before module initialization completes after device boot.
 
