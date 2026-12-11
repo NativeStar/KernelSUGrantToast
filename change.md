@@ -1,3 +1,15 @@
+### 2.6
+修复设备启动后 模块初始化尚未完成时收到提权事件导致崩溃
+
+修复模块崩溃后可能无法再次启动
+
+在模块崩溃时写入"/data/adb/ksu/log/grant_toast_crash.log"日志文件以便反馈
+
+Fix a crash caused by privilege escalation events being received before module initialization completes after device boot.
+
+Fix an issue where the module may fail to restart after crashing.
+
+Write crash logs to `/data/adb/ksu/log/grant_toast_crash.log` when the module crashes to facilitate bug reports.
 ### 2.5
 新增"审计"功能 当弹出提权提醒时写入日志 可在WebUI中查看(相比原始SuLog日志更简单 普通人可以很轻松的阅读 代价是丢失大量信息)
 
