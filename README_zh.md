@@ -6,6 +6,7 @@
   <a href="/README_ru.md">Русский</a>
 </p>
 <hr>
+
 ##### 让KernelSU像Magisk一样弹出'授予超级用户权限' Toast
 ### 截图
 ![](./mdAssets/1000023200.jpg)
